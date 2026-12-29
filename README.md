@@ -2,7 +2,7 @@
 
 A simple, free web app that helps you set a savings target, track deposits and withdrawals, and see exactly when your emergency fund will be fully funded.
 
-**Live demo:** _Coming soon — once GitHub Pages is enabled, the app will be live at `https://<username>.github.io/emergency-fund-tracker/` (replace `<username>` with the GitHub account name)._
+**Live demo:** [princekayy.github.io/emergency-fund-tracker](https://princekayy.github.io/emergency-fund-tracker/)
 
 ## Features
 
