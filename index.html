@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, free emergency fund tracker. Set a savings target, log deposits and withdrawals, and see when you'll reach your goal.">
+  <title>Emergency Fund Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Emergency Fund Tracker</h1>
+      <p class="tagline">Small steps, real safety net. Track your way to a fully funded emergency fund.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Progress overview -->
+    <section class="card" aria-labelledby="progress-heading">
+      <h2 id="progress-heading" class="visually-hidden">Your progress</h2>
+
+      <div class="balance-row">
+        <div>
+          <p class="balance-label">Current balance</p>
+          <p class="balance-value" id="balance-value">£0.00</p>
+        </div>
+        <div class="target-summary">
+          <p class="balance-label">Target</p>
+          <p class="target-value" id="target-value">£1,000.00</p>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" id="progress-bar"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+           aria-label="Percentage of target saved">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-text" id="progress-text">0% of target saved</p>
+      <p class="completion-text" id="completion-text"></p>
+
+      <dl class="stats-row">
+        <div class="stat">
+          <dt>Total saved</dt>
+          <dd id="stat-saved">£0.00</dd>
+        </div>
+        <div class="stat">
+          <dt>Total withdrawn</dt>
+          <dd id="stat-withdrawn">£0.00</dd>
+        </div>
+        <div class="stat">
+          <dt>Entries</dt>
+          <dd id="stat-count">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Add an entry -->
+    <section class="card" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add an entry</h2>
+      <form id="entry-form" novalidate>
+        <div class="field">
+          <label for="entry-type">Type</label>
+          <select id="entry-type" name="type">
+            <option value="deposit">Deposit</option>
+            <option value="withdrawal">Withdrawal</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="entry-amount">Amount (£)</label>
+          <input type="number" id="entry-amount" name="amount"
+                 min="0.01" step="0.01" inputmode="decimal"
+                 placeholder="e.g. 200" required>
+        </div>
+
+        <div class="field">
+          <label for="entry-date">Date</label>
+          <input type="date" id="entry-date" name="date" required>
+        </div>
+
+        <div class="field field-wide">
+          <label for="entry-note">Note <span class="optional">(optional)</span></label>
+          <input type="text" id="entry-note" name="note" maxlength="80"
+                 placeholder="e.g. Monthly savings">
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary">Add entry</button>
+      </form>
+    </section>
+
+    <!-- Settings -->
+    <section class="card" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Your plan</h2>
+      <form id="settings-form">
+        <div class="field">
+          <label for="setting-target">Savings target (£)</label>
+          <input type="number" id="setting-target" name="target"
+                 min="1" step="1" inputmode="decimal" value="1000" required>
+        </div>
+
+        <div class="field">
+          <label for="setting-monthly">Monthly contribution (£)</label>
+          <input type="number" id="setting-monthly" name="monthly"
+                 min="0" step="1" inputmode="decimal" value="200" required>
+        </div>
+
+        <button type="submit" class="btn">Save plan</button>
+      </form>
+      <p class="hint">Your target and entries are stored only in this browser (localStorage) — no account, no sign-up.</p>
+    </section>
+
+    <!-- History -->
+    <section class="card" aria-labelledby="history-heading">
+      <h2 id="history-heading">History</h2>
+      <p class="empty-text" id="empty-text">No entries yet. Add your first deposit above to get started.</p>
+      <ul class="entry-list" id="entry-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Emergency Fund Tracker — built by Prince Victor Kalu with plain HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="savings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
